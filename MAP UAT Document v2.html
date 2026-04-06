@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>MAP Feature UAT</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;font-size:13px;color:#1e1e1e;background:#fff;padding:36px;max-width:960px;margin:0 auto;}
+h1{font-size:21px;font-weight:700;color:#C0272D;}
+.sub{color:#555;font-size:13px;margin-top:3px;}
+.hdr{border-bottom:3px solid #C0272D;padding-bottom:18px;margin-bottom:24px;}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px;}
+.mb{background:#f4f4f4;border-radius:6px;padding:10px 12px;}
+.mb label{font-size:10px;font-weight:700;text-transform:uppercase;color:#555;display:block;margin-bottom:3px;}
+.mb input{border:none;background:transparent;font-family:inherit;font-size:13px;width:100%;outline:none;}
+.sec{font-size:11px;font-weight:700;text-transform:uppercase;color:#C0272D;letter-spacing:.5px;border-bottom:1px solid #f9e9ea;padding-bottom:5px;margin:26px 0 12px;}
+.instr{background:#f9e9ea;border-left:4px solid #C0272D;padding:12px 16px;border-radius:0 6px 6px 0;font-size:12.5px;line-height:1.9;}
+.instr a{color:#C0272D;font-weight:600;}
+.leg{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px;}
+.leg span{display:flex;align-items:center;gap:5px;font-size:12px;}
+.dot{width:10px;height:10px;border-radius:50%;}
+/* CARD */
+.card{border:1px solid #ddd;border-radius:8px;margin-bottom:16px;overflow:hidden;}
+.ch{background:#1e1e1e;color:#fff;padding:10px 14px;display:flex;align-items:center;gap:9px;}
+.ch h3{font-size:13px;font-weight:600;}
+.badge{background:#C0272D;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;white-space:nowrap;}
+.cb{padding:13px 15px;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:11px;}
+.fb label{font-size:10px;font-weight:700;text-transform:uppercase;color:#555;display:block;margin-bottom:4px;}
+.st{font-size:12.5px;line-height:1.6;background:#f4f4f4;padding:8px 10px;border-radius:5px;}
+.row{display:grid;grid-template-columns:190px 1fr;gap:11px;align-items:start;margin-top:4px;}
+.btns{display:flex;gap:5px;margin-top:5px;}
+.sb{padding:5px 12px;border-radius:20px;border:2px solid;font-size:11px;font-weight:600;cursor:pointer;background:#fff;font-family:inherit;}
+.sb.p{border-color:#28a745;color:#28a745;} .sb.p.on{background:#28a745;color:#fff;}
+.sb.f{border-color:#dc3545;color:#dc3545;} .sb.f.on{background:#dc3545;color:#fff;}
+.sb.n{border-color:#e0a800;color:#b08000;} .sb.n.on{background:#ffc107;color:#000;}
+textarea{width:100%;border:1px solid #ddd;border-radius:5px;padding:8px 10px;font-family:inherit;font-size:12.5px;resize:vertical;min-height:52px;background:#fafafa;}
+textarea:focus{outline:none;border-color:#C0272D;}
+.bug{display:inline-flex;align-items:center;gap:5px;background:#f8d7da;color:#721c24;border:1px solid #f5c6cb;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600;text-decoration:none;margin-top:9px;}
+.ssz{border:2px dashed #ddd;border-radius:6px;padding:9px;text-align:center;color:#555;font-size:12px;margin-top:9px;cursor:pointer;position:relative;}
+.ssz:hover{border-color:#C0272D;}
+.ssz input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.thumbs{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px;justify-content:center;}
+.thumbs img{height:72px;border-radius:4px;border:1px solid #ddd;object-fit:cover;}
+/* CUSTOM */
+.cch{background:#3a3a3a;}
+.cch input{background:transparent;border:none;color:#fff;font-family:inherit;font-size:13px;font-weight:600;width:100%;outline:none;}
+.cch input::placeholder{color:rgba(255,255,255,.4);}
+/* IMPACT */
+.ic{border:1px solid #ddd;border-radius:8px;margin-bottom:16px;overflow:hidden;}
+.ih{background:#2c3e50;color:#fff;padding:10px 14px;display:flex;align-items:center;gap:9px;}
+.ih input{background:transparent;border:none;color:#fff;font-family:inherit;font-size:13px;font-weight:600;width:100%;outline:none;}
+.ih input::placeholder{color:rgba(255,255,255,.4);}
+.ib{padding:13px 15px;display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+.tr{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+.tb{background:#f4f4f4;border-radius:6px;padding:11px 13px;display:flex;flex-direction:column;gap:5px;}
+.tb label{font-size:10px;font-weight:700;text-transform:uppercase;color:#555;}
+.tb input{border:1px solid #ddd;border-radius:5px;padding:7px 9px;font-family:inherit;font-size:13px;background:#fff;}
+.tb input:focus{outline:none;border-color:#C0272D;}
+.sv{grid-column:1/-1;background:#e8f5e9;border:1px solid #c8e6c9;border-radius:6px;padding:9px 13px;font-size:12.5px;color:#2e7d32;font-weight:600;text-align:center;display:none;}
+/* SUMMARY */
+table{width:100%;border-collapse:collapse;font-size:12px;}
+th{background:#1e1e1e;color:#fff;padding:8px 11px;text-align:left;font-size:11px;text-transform:uppercase;}
+td{padding:7px 11px;border-bottom:1px solid #ddd;vertical-align:top;}
+.tg{padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;white-space:nowrap;}
+/* PBAR */
+.pbar{position:sticky;bottom:0;background:#fff;border-top:2px solid #ddd;padding:11px 0;display:flex;align-items:center;gap:12px;margin-top:28px;}
+.pbtn{background:#C0272D;color:#fff;border:none;padding:9px 20px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;}
+.pbtn:hover{background:#a0201f;}
+.splink{margin-left:auto;display:inline-flex;align-items:center;gap:5px;background:#f4f4f4;color:#1e1e1e;border:1px solid #ddd;padding:8px 14px;border-radius:6px;font-size:12px;font-weight:600;text-decoration:none;}
+.addbtn{background:#C0272D;color:#fff;border:none;padding:7px 16px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;margin-top:9px;font-family:inherit;}
+@media print{.pbar,.addbtn{display:none!important;} .card,.ic{break-inside:avoid;}}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <h1>MAP Feature — User Acceptance Testing</h1>
+  <p class="sub">OneSource Customer Portal · WA Vision · UAT Round 1</p>
+  <div class="meta">
+    <div class="mb"><label>Tester Name</label><input type="text" id="tname" placeholder="Enter your name"/></div>
+    <div class="mb"><label>Date</label><input type="date"/></div>
+    <div class="mb"><label>Environment</label><input value="QA" readonly style="color:#888"/></div>
+    <div class="mb"><label>Version</label><input value="1.0" readonly style="color:#888"/></div>
+  </div>
+</div>
+
+<div class="sec">Instructions</div>
+<div class="instr">
+  <strong style="color:#C0272D">How to use this document:</strong><br/>
+  1. Fill in your name and date above.<br/>
+  2. Work through each predefined user flow (UF1–UF11) in order.<br/>
+  3. Follow the <strong>Test Action</strong> steps exactly as written.<br/>
+  4. Compare your result against the <strong>Expected Outcome</strong>.<br/>
+  5. Mark <strong>Pass</strong>, <strong>Fail</strong>, or <strong>N/A</strong>, add notes, and attach screenshots where relevant.<br/>
+  6. Use the <strong>Additional User Flows</strong> section to document any flows you discovered.<br/>
+  7. Fill in the <strong>Workflow Impact</strong> section to help us understand time savings.<br/>
+  8. Click <strong>Save as PDF</strong> and upload to the <a href="https://discountwaste.sharepoint.com/sites/WAVisionSharedSite/SitePages/Project--Unified-Map.aspx" target="_blank">MAP UAT SharePoint Page ↗</a>.<br/>
+  9. Use the same page to submit bugs and change requests.
+</div>
+
+<div class="sec">Status Legend</div>
+<div class="leg">
+  <span><div class="dot" style="background:#28a745"></div>Pass – Works as expected</span>
+  <span><div class="dot" style="background:#dc3545"></div>Fail – Unexpected behavior (log in Bug List)</span>
+  <span><div class="dot" style="background:#ffc107"></div>N/A – Not applicable in this environment</span>
+</div>
+
+<div class="sec">Predefined User Flows</div>
+
+<!-- UF1 -->
+<div class="card">
+  <div class="ch"><span class="badge">UF1</span><h3>Search for Jobsites / Customers / Vendors Near a New Address</h3></div>
+  <div class="cb">
+    <div class="two">
+      <div class="fb"><label>Test Action</label><div class="st">Navigate to the MAP feature. Enter a new address in the search bar. Select a result type (Jobsite, Customer, or Vendor). Review the pins displayed on the map.</div></div>
+      <div class="fb"><label>Expected Outcome</label><div class="st">Map centers on the entered address. Relevant pins appear within the default radius. Pin count and types match the filter applied.</div></div>
+    </div>
+    <div class="row">
+      <div><div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#555">Result</div><div class="btns"><button class="sb p" onclick="ss('UF1','Pass',this)">✓ Pass</button><button class="sb f" onclick="ss('UF1','Fail',this)">✗ Fail</button><button class="sb n" onclick="ss('UF1','N/A',this)">— N/A</button></div></div>
+      <div><div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#555;margin-bottom:4px">Notes</div><textarea id="n-UF1" placeholder="Observations..." oninput="rs()"></textarea></div>
+    </div>
+    <a class="bug" href="https://discountwaste.sharepoint.com/sites/WAVisionSharedSite/Lists/Map%20PreLaunch%20Bugs/AllItems.aspx?env=WebViewList&npsAction=createList" target="_blank">🐛 Report a Bug</a>
+    <div class="ssz" onclick="document.getElementById('ss-UF1').click()"><input type="file" id="ss-UF1" accept="image/*" multiple onchange="at('UF1',this)"/>📎 Attach screenshots<div class="thumbs" id="th-UF1"></div></div>
+  </div>
+</div>
+
+<!-- UF2 -->
+<div class="card">
+  <div class="ch"><span class="badge">UF2</span><h3>Search for a Customer and Its Satellite Locations</h3></div>
+  <div class="cb">
+    <div class="two">
+      <div class="fb"><label>Test Action</label><div class="st">Search for a specific customer by name on the map. Select the customer pin. Verify that associated satellite locations are displayed.</div></div>
+      <div class="fb"><label>Expected Outcome</label><div class="st">Customer pin renders correctly. All linked satellite/secondary locations appear with distinguishable markers. Clicking each satellite shows correct details.</div></div>
+    </div>
+    <div class="row">
+      <div><div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#555">Result</div><div class="btns"><button class="sb p" onclick="ss('UF2','Pass',this)">✓ Pass</button><button class="sb f" onclick="ss('UF2','Fail',this)">✗ Fail</button><button class="sb n" onclick="ss('UF2','N/A',this)">— N/A</button></div></div>
+      <div><div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#555;margin-bottom:4px">Notes</div><textarea id="n-UF2" placeholder="Observations..." oninput="rs()"></textarea></div>
+    </div>
+    <a class="bug" href="https://discountwaste.sharepoint.com/sites/WAVisionSharedSite/Lists/Map%20PreLaunch%20Bugs/AllItems.aspx?env=WebViewList&npsAction=createList" target="_blank">🐛 Report a Bug</a>
+    <div class="ssz" onclick="document.getElementById('ss-UF2').click()"><input type="file" id="ss-UF2" accept="image/*" multiple onchange="at('UF2',this)"/>📎 Attach screenshots<div class="thumbs" id="th-UF2"></div></div>
+  </div>
+</div>
+
+<!-- UF3 -->
+<div class="card">
+  <div class="ch"><span class="badge">UF3</span><h3>Search for a Jobsite and Nearby Vendors</h3></div>
+  <div class="cb">
+    <div class="two">
+      <div class="fb"><label>Test Action</label><div class="st">Search for a jobsite on the map. With the jobsite selected, activate the 'Show Nearby Vendors' option. Review vendors displayed.</div></div>
+      <div class="fb"><label>Expected Outcome</label><div class="st">Jobsite pin is visible. Nearby vendor pins populate within the defined radius. Vendor details are accessible on click.</div></div>
+    </div>
+    <div class="row">
+      <div><div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#555">Result</div><div class="btns"><button class="sb p" onclick="ss('UF3','Pass',this)">✓ Pass</button><button class="sb f" onclick="ss('UF3','Fail',this)">✗ Fail</button><button class="sb n" onclick="ss('UF3','N/A',this)">— N/A</button></div></div>
+      <div><div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#555;margin-bottom:4px">Notes</div><textarea id="n-UF3" placeholder="Observations..." oninput="rs()"></textarea></div>
+    </div>
+    <a class="bug" href="https://discountwaste.sharepoint.com/sites/WAVisionSharedSite/Lists/Map%20PreLaunch%20Bugs/AllItems.aspx?env=WebViewList&npsAction=createList" target="_blank">🐛 Report a Bug</a>
+    <div class="ssz" onclick="document.getElementById('ss-UF3').click()"><input type="file" id="ss-UF3" accept="image/*" multiple onchange="at('UF3',this)"/>📎 Attach screenshots<div class="thumbs" id="th-UF3"></div></div>
+  </div>
+</div>
+
+<!-- UF4 -->
+<div class="card">
+  <div class="ch"><span class="badge">UF4</span><h3>Search for a Vendor and Its Yard Locations</h3></div>
+  <div class="cb">
+    <div class="two">
+      <div class="fb"><label>Test Action</label><div class="st">Search for a specific vendor on the map. Select the vendor pin. Verify that all associated yard locations are shown.</div></div>
+      <div class="fb"><label>Expected Outcome</label><div class="st">Vendor pin renders. All yard locations for that vendor appear as distinct pins. Clicking a yard pin shows accurate yard details.</div></div>
+    </div>
+    <div class="row">
+      <div><div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#555">Result</div><div class="btns"><button class="sb p" onclick="ss('UF4','Pass',this)">✓ Pass</button><button class="sb f" onclick="ss('UF4','Fail',this)">✗ Fail</button><button class="sb n" onclick="ss('UF4','N/A',this)">— N/A</button></div></div>
+      <div><div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#555;margin-bottom:4px">Notes</div><textarea id="n-UF4" placeholder="Observations..." oninput="rs()"></textarea></div>
+    </div>
+    <a class="bug" href="https://discountwaste.sharepoint.com/sites/WAVisionSharedSite/Lists/Map%20PreLaunch%20Bugs/AllItems.aspx?env=WebViewList&npsAction=createList" target="_blank">🐛 Report a Bug</a>
+    <div class="ssz" onclick="document.getElementById('ss-UF4').click()"><input type="file" id="ss-UF4" accept="image/*" multiple onchange="at('UF4',this)"/>📎 Attach screenshots<div class="thumbs" id="th-UF4"></div></div>
+  </div>
+</div>
+
+<!-- UF5 -->
+<div class="card">
+  <div class="ch"><span class="badge">UF5</span><h3>Search for Vendors at a New Jobsite with a Custom Radius</h3></div>
+  <div class="cb">
+    <div class="two">
+      <div class="fb"><label>Test Action</label><div class="st">Enter a new (non-existing) jobsite address. Set a custom search radius (e.g. 10 mi, 25 mi). Search for vendors within that radius.</div></div>
+      <div class="fb"><label>Expected Outcome</label><div class="st">Map centers on the entered address. Vendor pins display only within the custom radius. Adjusting the radius updates results dynamically.</div></div>
+    </div>
+    <div class="row">
+      <div><div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#555">Result</div><div class="btns"><button class="sb p" onclick="ss('UF5','Pass',this)">✓ Pass</button><button class="sb f" onclick="ss('UF5','Fail',this)">✗ Fail</button><button class="sb n" onclick="ss('UF5','N/A',this)">— N/A</button></div></div>
+      <div><div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#555;margin-bottom:4px">Notes</div><textarea id="n-UF5" placeholder="Observations..." oninput="rs()"></textarea></div>
+    </div>
+    <a class="bug" href="https://discountwaste.sharepoint.com/sites/WAVisionSharedSite/Lists/Map%20PreLaunch%20Bugs/AllItems.aspx?env=WebViewList&npsAction=createList" target="_blank">🐛 Report a Bug</a>
+    <div class="ssz" onclick="document.getElementById('ss-UF5').click()"><input type="file" id="ss-UF5" accept="image/*" multiple onchange="at('UF5',this)"/>📎 Attach screenshots<div class="thumbs" id="th-UF5"></div></div>
+  </div>
+</div>
+
+<!-- UF6 -->
+<div class="card">
+  <div class="ch"><span class="badge">UF6</span><h3>Search for Vendors Near an Unknown Address (Lat/Long)</h3></div>
+  <div class="cb">
+    <div class="two">
+      <div class="fb"><label>Test Action</label><div class="st">Switch input mode to Latitude/Longitude. Enter a valid set of coordinates. Search for vendors.</div></div>
+      <div class="fb"><label>Expected Outcome</label><div class="st">Map resolves the lat/long to a map position. Vendor pins populate within the default radius from that point. No error for valid coordinates.</div></div>
+    </div>
+    <div class="row">
+      <div><div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#555">Result</div><div class="btns"><button class="sb p" onclick="ss('UF6','Pass',this)">✓ Pass</button><button class="sb f" onclick="ss('UF6','Fail',this)">✗ Fail</button><button class="sb n" onclick="ss('UF6','N/A',this)">— N/A</button></div></div>
+      <div><div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#555;margin-bottom:4px">Notes</div><textarea id="n-UF6" placeholder="Observations..." oninput="rs()"></textarea></div>
+    </div>
+    <a class="bug" href="https://discountwaste.sharepoint.com/sites/WAVisionSharedSite/Lists/Map%20PreLaunch%20Bugs/AllItems.aspx?env=WebViewList&npsAction=createList" target="_blank">🐛 Report a Bug</a>
+    <div class="ssz" onclick="document.getElementById('ss-UF6').click()"><input type="file" id="ss-UF6" accept="image/*" multiple onchange="at('UF6',this)"/>📎 Attach screenshots<div class="thumbs" id="th-UF6"></div></div>
+  </div>
+</div>
+
+<!-- UF8 -->
+<div class="card">
+  <div class="ch"><span class="badge">UF8</span><h3>Search Jobsites with Rolloff Onsite for a Vendor</h3></div>
+  <div class="cb">
+    <div class="two">
+      <div class="fb"><label>Test Action</label><div class="st">Select a vendor. Apply the filter for 'Rolloff Onsite.' Search for jobsites associated with that vendor.</div></div>
+      <div class="fb"><label>Expected Outcome</label><div class="st">Only jobsites with an active rolloff onsite for the selected vendor are shown. Pins are filterable and accurate.</div></div>
+    </div>
+    <div class="row">
+      <div><div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#555">Result</div><div class="btns"><button class="sb p" onclick="ss('UF8','Pass',this)">✓ Pass</button><button class="sb f" onclick="ss('UF8','Fail',this)">✗ Fail</button><button class="sb n" onclick="ss('UF8','N/A',this)">— N/A</button></div></div>
+      <div><div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#555;margin-bottom:4px">Notes</div><textarea id="n-UF8" placeholder="Observations..." oninput="rs()"></textarea></div>
+    </div>
+    <a class="bug" href="https://discountwaste.sharepoint.com/sites/WAVisionSharedSite/Lists/Map%20PreLaunch%20Bugs/AllItems.aspx?env=WebViewList&npsAction=createList" target="_blank">🐛 Report a Bug</a>
+    <div class="ssz" onclick="document.getElementById('ss-UF8').click()"><input type="file" id="ss-UF8" accept="image/*" multiple onchange="at('UF8',this)"/>📎 Attach screenshots<div class="thumbs" id="th-UF8"></div></div>
+  </div>
+</div>
+
+<!-- UF9 -->
+<div class="card">
+  <div class="ch"><span class="badge">UF9</span><h3>Search for Vendors with Rolloff Near a Jobsite</h3></div>
+  <div class="cb">
+    <div class="two">
+      <div class="fb"><label>Test Action</label><div class="st">Select or search for a jobsite. Apply a filter for vendors that have rolloff assets near the jobsite.</div></div>
+      <div class="fb"><label>Expected Outcome</label><div class="st">Vendor pins with rolloff assets within range appear. Non-qualifying vendors are excluded. Filter toggles correctly.</div></div>
+    </div>
+    <div class="row">
+      <div><div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#555">Result</div><div class="btns"><button class="sb p" onclick="ss('UF9','Pass',this)">✓ Pass</button><button class="sb f" onclick="ss('UF9','Fail',this)">✗ Fail</button><button class="sb n" onclick="ss('UF9','N/A',this)">— N/A</button></div></div>
+      <div><div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#555;margin-bottom:4px">Notes</div><textarea id="n-UF9" placeholder="Observations..." oninput="rs()"></textarea></div>
+    </div>
+    <a class="bug" href="https://discountwaste.sharepoint.com/sites/WAVisionSharedSite/Lists/Map%20PreLaunch%20Bugs/AllItems.aspx?env=WebViewList&npsAction=createList" target="_blank">🐛 Report a Bug</a>
+    <div class="ssz" onclick="document.getElementById('ss-UF9').click()"><input type="file" id="ss-UF9" accept="image/*" multiple onchange="at('UF9',this)"/>📎 Attach screenshots<div class="thumbs" id="th-UF9"></div></div>
+  </div>
+</div>
+
+<!-- UF10 -->
+<div class="card">
+  <div class="ch"><span class="badge">UF10</span><h3>Search for Vendors in a Specific City</h3></div>
+  <div class="cb">
+    <div class="two">
+      <div class="fb"><label>Test Action</label><div class="st">Enter a city name in the search/filter. Set entity type to Vendor. Execute the search.</div></div>
+      <div class="fb"><label>Expected Outcome</label><div class="st">Vendors within the specified city boundary are shown. Results are scoped to city limits. City boundary may optionally be highlighted.</div></div>
+    </div>
+    <div class="row">
+      <div><div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#555">Result</div><div class="btns"><button class="sb p" onclick="ss('UF10','Pass',this)">✓ Pass</button><button class="sb f" onclick="ss('UF10','Fail',this)">✗ Fail</button><button class="sb n" onclick="ss('UF10','N/A',this)">— N/A</button></div></div>
+      <div><div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#555;margin-bottom:4px">Notes</div><textarea id="n-UF10" placeholder="Observations..." oninput="rs()"></textarea></div>
+    </div>
+    <a class="bug" href="https://discountwaste.sharepoint.com/sites/WAVisionSharedSite/Lists/Map%20PreLaunch%20Bugs/AllItems.aspx?env=WebViewList&npsAction=createList" target="_blank">🐛 Report a Bug</a>
+    <div class="ssz" onclick="document.getElementById('ss-UF10').click()"><input type="file" id="ss-UF10" accept="image/*" multiple onchange="at('UF10',this)"/>📎 Attach screenshots<div class="thumbs" id="th-UF10"></div></div>
+  </div>
+</div>
+
+<!-- UF11 -->
+<div class="card">
+  <div class="ch"><span class="badge">UF11</span><h3>Search for Customers, Vendors, and Jobsites Nationwide</h3></div>
+  <div class="cb">
+    <div class="two">
+      <div class="fb"><label>Test Action</label><div class="st">Clear any location filters. Set the search to nationwide/all regions. Select all entity types (Customer, Vendor, Jobsite). Execute the search.</div></div>
+      <div class="fb"><label>Expected Outcome</label><div class="st">Pins for all three entity types appear across the full US map. Performance is acceptable. Map allows zooming into regions without data loss.</div></div>
+    </div>
+    <div class="row">
+      <div><div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#555">Result</div><div class="btns"><button class="sb p" onclick="ss('UF11','Pass',this)">✓ Pass</button><button class="sb f" onclick="ss('UF11','Fail',this)">✗ Fail</button><button class="sb n" onclick="ss('UF11','N/A',this)">— N/A</button></div></div>
+      <div><div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#555;margin-bottom:4px">Notes</div><textarea id="n-UF11" placeholder="Observations..." oninput="rs()"></textarea></div>
+    </div>
+    <a class="bug" href="https://discountwaste.sharepoint.com/sites/WAVisionSharedSite/Lists/Map%20PreLaunch%20Bugs/AllItems.aspx?env=WebViewList&npsAction=createList" target="_blank">🐛 Report a Bug</a>
+    <div class="ssz" onclick="document.getElementById('ss-UF11').click()"><input type="file" id="ss-UF11" accept="image/*" multiple onchange="at('UF11',this)"/>📎 Attach screenshots<div class="thumbs" id="th-UF11"></div></div>
+  </div>
+</div>
+
+<!-- ADDITIONAL FLOWS -->
+<div class="sec">Additional User Flows</div>
+<p style="font-size:12.5px;color:#555;margin-bottom:11px;">Discovered a flow not listed above? Document it here.</p>
+<div id="cuc"></div>
+<button class="addbtn" onclick="addC()">+ Add User Flow</button>
+
+<!-- WORKFLOW IMPACT -->
+<div class="sec">Workflow Impact — Before &amp; After the MAP</div>
+<p style="font-size:12.5px;color:#555;margin-bottom:13px;">Describe a common task, how you handled it <em>before</em> the MAP existed, and how it has changed.</p>
+<div id="imc"></div>
+<button class="addbtn" onclick="addI()">+ Add Workflow</button>
+
+<!-- SUMMARY -->
+<div class="sec">Results Summary</div>
+<table>
+  <thead><tr><th>UF #</th><th>Description</th><th>Status</th><th>Notes</th></tr></thead>
+  <tbody id="stb"></tbody>
+</table>
+
+<!-- PRINT BAR -->
+<div class="pbar">
+  <button class="pbtn" onclick="pdf()">⬇ Save as PDF</button>
+  <span style="font-size:12px;color:#555">Your tester name will be used as the filename.</span>
+  <a class="splink" href="https://discountwaste.sharepoint.com/sites/WAVisionSharedSite/SitePages/Project--Unified-Map.aspx" target="_blank">🔗 MAP UAT SharePoint Page</a>
+</div>
+
+<script>
+const IDS = ['UF1','UF2','UF3','UF4','UF5','UF6','UF8','UF9','UF10','UF11'];
+const TITLES = {
+  UF1:'Search for Jobsites / Customers / Vendors Near a New Address',
+  UF2:'Search for a Customer and Its Satellite Locations',
+  UF3:'Search for a Jobsite and Nearby Vendors',
+  UF4:'Search for a Vendor and Its Yard Locations',
+  UF5:'Search for Vendors at a New Jobsite with a Custom Radius',
+  UF6:'Search for Vendors Near an Unknown Address (Lat/Long)',
+  UF8:'Search Jobsites with Rolloff Onsite for a Vendor',
+  UF9:'Search for Vendors with Rolloff Near a Jobsite',
+  UF10:'Search for Vendors in a Specific City',
+  UF11:'Search for Customers, Vendors, and Jobsites Nationwide'
+};
+const stats={};
+IDS.forEach(id=>stats[id]='Pending');
+let cc=0,ic=0,ct={};
+
+function ss(id,val,btn){
+  btn.closest('.btns').querySelectorAll('.sb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  stats[id]=val;rs();
+}
+function at(id,inp){
+  const t=document.getElementById('th-'+id);
+  Array.from(inp.files).forEach(f=>{const i=document.createElement('img');i.src=URL.createObjectURL(f);t.appendChild(i);});
+}
+function rs(){
+  const tb=document.getElementById('stb');tb.innerHTML='';
+  const all=[...IDS.map(id=>({id,title:TITLES[id]})),...Array.from({length:cc},(_,i)=>({id:'C'+(i+1),title:ct['C'+(i+1)]||'Custom Flow '+(i+1)}))];
+  all.forEach(f=>{
+    const s=stats[f.id]||'Pending';
+    const n=document.getElementById('n-'+f.id)?.value||'';
+    const c=s==='Pass'?'#d4edda;color:#155724':s==='Fail'?'#f8d7da;color:#721c24':s==='N/A'?'#fff3cd;color:#856404':'#e9ecef;color:#495057';
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td><strong>${f.id}</strong></td><td>${f.title}</td><td><span class="tg" style="background:${c}">${s}</span></td><td style="color:#555">${n||'—'}</td>`;
+    tb.appendChild(tr);
+  });
+}
+function addC(){
+  cc++;const id='C'+cc;stats[id]='Pending';ct[id]='Custom Flow '+cc;
+  const d=document.createElement('div');d.className='card';
+  d.innerHTML=`<div class="ch cch"><span class="badge" style="background:#666">${id}</span><input type="text" placeholder="Describe the user flow scenario..." oninput="ct['${id}']=this.value;rs()"/></div>
+  <div class="cb"><div class="two"><div class="fb"><label>Test Action</label><textarea placeholder="Describe what you did step by step..."></textarea></div><div class="fb"><label>Actual Outcome</label><textarea placeholder="Describe what actually happened..."></textarea></div></div>
+  <div class="row"><div><div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#555">Result</div><div class="btns"><button class="sb p" onclick="ss('${id}','Pass',this)">✓ Pass</button><button class="sb f" onclick="ss('${id}','Fail',this)">✗ Fail</button><button class="sb n" onclick="ss('${id}','N/A',this)">— N/A</button></div></div>
+  <div><div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#555;margin-bottom:4px">Notes</div><textarea id="n-${id}" placeholder="Observations..." oninput="rs()"></textarea></div></div>
+  <a class="bug" href="https://discountwaste.sharepoint.com/sites/WAVisionSharedSite/Lists/Map%20PreLaunch%20Bugs/AllItems.aspx?env=WebViewList&npsAction=createList" target="_blank">🐛 Report a Bug</a>
+  <div class="ssz" onclick="document.getElementById('ss-${id}').click()"><input type="file" id="ss-${id}" accept="image/*" multiple onchange="at('${id}',this)"/>📎 Attach screenshots<div class="thumbs" id="th-${id}"></div></div></div>`;
+  document.getElementById('cuc').appendChild(d);rs();
+}
+function addI(){
+  ic++;const n=ic;
+  const d=document.createElement('div');d.className='ic';
+  d.innerHTML=`<div class="ih"><span class="badge" style="background:#1a2a3a;border:1px solid rgba(255,255,255,.2)">W${n}</span><input type="text" placeholder="Describe the common workflow..."/></div>
+  <div class="ib"><div class="fb"><label>Steps Taken Previously (Without MAP)</label><textarea style="min-height:85px" placeholder="e.g. 1. Open Excel vendor list&#10;2. Search by region&#10;3. Manually cross-reference..."></textarea></div>
+  <div class="fb"><label>Steps Taken Now (With MAP)</label><textarea style="min-height:85px" placeholder="e.g. 1. Open MAP feature&#10;2. Enter address&#10;3. Apply filter..."></textarea></div>
+  <div class="tr"><div class="tb"><label>⏱ Time Before MAP</label><input type="text" id="b${n}" placeholder="e.g. 45 minutes" oninput="cs(${n})"/><span style="font-size:11px;color:#555">Approx. time this used to take</span></div>
+  <div class="tb"><label>⚡ Time With MAP</label><input type="text" id="a${n}" placeholder="e.g. 5 minutes" oninput="cs(${n})"/><span style="font-size:11px;color:#555">Approx. time it takes now</span></div>
+  <div class="sv" id="sv${n}"></div></div>
+  <div class="fb" style="grid-column:1/-1"><label>Additional Comments</label><textarea placeholder="Any other thoughts..."></textarea></div></div>`;
+  document.getElementById('imc').appendChild(d);
+}
+function cs(n){
+  const b=document.getElementById('b'+n)?.value.trim();
+  const a=document.getElementById('a'+n)?.value.trim();
+  const s=document.getElementById('sv'+n);
+  if(b&&a){s.style.display='block';s.textContent='🎉 Estimated time savings: '+b+' → '+a;}
+  else s.style.display='none';
+}
+function pdf(){
+  const name=document.getElementById('tname')?.value.trim();
+  if(!name){alert('Please enter your name before saving.');document.getElementById('tname').focus();return;}
+  const o=document.title;document.title='MAP-UAT_'+name.replace(/\s+/g,'_');window.print();document.title=o;
+}
+rs();addI();
+</script>
+</body>
+</html>
